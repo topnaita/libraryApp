@@ -1,28 +1,27 @@
 const myLibrary = [
-  { title: "Albert", title: "Einstein", title: 1879 },
-  { title: "Isaac", title: "Newton", title: 1643 },
-  { title: "Galileo", title: "Galilei", title: 1564 },
+  { title: "Albert", author: "Einstein", pages: 1879 },
+  { title: "Isaac", author: "Newton", pages: 1643 },
+  { title: "Galileo", author: "Galilei", pages: 1564 },
 ];
 
-function Book(title, title, title) {
+function Book(title, author, pages) {
+  // this.id = id.crypto.randomUUID();
   this.title = title;
   this.author = author;
   this.pages = pages;
 }
 
-Object.getPrototypeOf(myLibrary.prototype);
-Object.setPrototypeOf(myLibrary.prototype, Book.prototype);
-Object.getPrototypeOf(myLibrary.prototype);
+myLibrary.forEach((Element) => {
+  console.log(Element);
+});
 
 function addBookToLibrary(title, author, pages) {
-  return (
-    (this.title = [title]),
-    (this.author = [author]),
-    (this.pages = [pages])
-  );
+  Book.call(this, title, author, pages);
+  myLibrary.push(title);
+  myLibrary.push(author);
+  myLibrary.push(pages);
   // take params, create a book then store it in the array
 }
 
-const book1 = new myLibrary("test", "test2", "test3");
-
-addBookToLibrary();
+const addToLibrary = new addBookToLibrary("New book", "The Priest", "25");
+console.log(addToLibrary);
